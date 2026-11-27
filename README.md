@@ -39,11 +39,20 @@ npx --yes serve .
 
 ## 배포
 
-정적 파일을 호스팅할 수 있는 서비스라면 어디든 배포 가능합니다 (예: GitHub Pages, Netlify, Vercel, Cloudflare Pages).
+**현재 배포 주소**: https://fliklab.github.io/claude-finetem-web/
 
-1. 저장소를 해당 서비스에 연결합니다.
-2. 빌드 명령 없이 저장소 루트를 배포 디렉터리로 지정합니다.
-3. 커스텀 도메인이 필요하면 각 서비스의 도메인 연결 가이드를 따릅니다.
+GitHub Pages로 배포되어 있으며, `main` 브랜치 루트(`/`)를 그대로 서빙합니다(별도 빌드 없음).
+`main`에 푸시하면 자동으로 반영됩니다.
+
+```bash
+git push origin main
+```
+
+GitHub Pages 설정은 저장소의 Settings → Pages에서 확인/변경할 수 있습니다
+(`gh api repos/fliklab/claude-finetem-web/pages`로도 조회 가능).
+
+다른 정적 호스팅 서비스(Netlify, Vercel, Cloudflare Pages 등)로 옮기고 싶다면, 저장소를 연결하고
+빌드 명령 없이 저장소 루트를 배포 디렉터리로 지정하면 됩니다.
 
 ## 확인이 필요한 항목 (미확정 사실)
 
