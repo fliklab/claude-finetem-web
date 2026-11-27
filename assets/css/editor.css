@@ -1,0 +1,349 @@
+/* ==========================================================================
+   파인템(Finetem) — 편집 패널 (미리보기/편집 모드 전용)
+   일반 방문 화면에서는 이 파일이 로드되지 않습니다 (assets/js/editor.js 참고).
+   디자인 토큰은 assets/css/style.css의 :root 변수를 재사용합니다.
+   ========================================================================== */
+
+#finetem-editor-root {
+  font-family: var(--font-body);
+}
+
+#finetem-editor-root * {
+  box-sizing: border-box;
+}
+
+#finetem-editor-root [hidden] {
+  display: none !important;
+}
+
+/* ---------- 플로팅 버튼 ---------- */
+.finetem-edit-fab {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-dark);
+  color: var(--color-on-dark);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.finetem-edit-fab:hover {
+  opacity: 0.9;
+}
+
+.finetem-edit-fab:active {
+  transform: translateY(1px);
+}
+
+.finetem-edit-fab[aria-expanded="true"] {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* ---------- 패널 ---------- */
+.finetem-edit-panel {
+  position: fixed;
+  left: 16px;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 9999;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(72vh, 640px);
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.finetem-edit-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px dashed var(--color-border);
+  flex: none;
+}
+
+.finetem-edit-panel-header strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.finetem-panel-close {
+  border: none;
+  background: var(--color-surface-soft);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+}
+
+.finetem-edit-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+}
+
+.finetem-edit-hint {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.finetem-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.finetem-edit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.finetem-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-soft);
+  color: var(--color-text);
+}
+
+.finetem-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.finetem-edit-field textarea,
+.finetem-edit-field select {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 400;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-text);
+  resize: vertical;
+}
+
+.finetem-edit-field textarea {
+  min-height: 64px;
+}
+
+.finetem-edit-field input[type="range"] {
+  width: 100%;
+}
+
+.finetem-btn-style-options {
+  display: flex;
+  gap: 8px;
+}
+
+.finetem-style-btn {
+  flex: 1;
+  padding: 9px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px dashed var(--color-border);
+  background: #fff;
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.finetem-style-btn[aria-pressed="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.finetem-edit-panel-footer {
+  display: flex;
+  gap: 8px;
+  padding: 14px 18px;
+  border-top: 1px dashed var(--color-border);
+  flex: none;
+}
+
+.finetem-copy-btn {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.finetem-ghost-btn {
+  padding: 11px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px dashed var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.finetem-change-log {
+  list-style: none;
+  margin: 0;
+  padding: 0 18px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.finetem-change-item {
+  position: relative;
+  padding: 10px 28px 10px 0;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.82rem;
+}
+
+.finetem-change-item-meta {
+  color: var(--color-muted);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.finetem-change-item-diff {
+  line-height: 1.4;
+}
+
+.finetem-before {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.finetem-after {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.finetem-change-item-del {
+  position: absolute;
+  right: 0;
+  top: 8px;
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.finetem-edit-exit {
+  padding: 4px 18px 14px;
+  margin: 0;
+  text-align: center;
+}
+
+.finetem-link-btn {
+  border: none;
+  background: none;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* ---------- 토스트 ---------- */
+.finetem-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(8px);
+  z-index: 10000;
+  max-width: calc(100vw - 32px);
+  background: var(--color-bg-dark);
+  color: var(--color-on-dark);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.finetem-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- 페이지 내 요소 하이라이트 ---------- */
+.finetem-hover-target {
+  outline: 2px dashed var(--color-accent);
+  outline-offset: 2px;
+  background-color: rgba(143, 233, 205, 0.18);
+  cursor: pointer;
+}
+
+.finetem-selected {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 2px;
+}
+
+html.finetem-scroll-lock,
+html.finetem-scroll-lock body {
+  overflow: hidden;
+}
+
+/* ---------- 모바일 (바텀시트) ---------- */
+@media (max-width: 640px) {
+  .finetem-edit-fab {
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 16px;
+    font-size: 0.86rem;
+  }
+
+  .finetem-edit-panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 82vh;
+    border-radius: 20px 20px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finetem-edit-fab,
+  .finetem-toast {
+    transition: none;
+  }
+}
